@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Amsterdam-Four";
+  src: url("./assets/fonts/amsterdam-four.woff") format("woff");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cy-Grotesk-Bold";
+  src: url("./assets/fonts/CyGrotesk-KeyBold.woff") format("woff");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cy-Grotesk-Medium";
+  src: url("./assets/fonts/CyGrotesk-KeyMedium.woff") format("woff");
+  font-display: swap;
+}
+
+/* The wedding design system. Each value here becomes a Tailwind class. */
+@theme {
+  /* bg-wine, text-moss, border-sage... */
+  --color-wine: #552b31;
+  --color-moss: #5b7343;
+  --color-sage: #b1bf93;
+  --color-cream: #f6f2e9;
+  --color-butter: #ffffbd;
+  --color-butter-deep: #fbfdba;
+
+  /* font-script, font-display, font-body, font-nav, font-detail */
+  --font-script: "Amsterdam-Four", cursive;
+  --font-display: "Cy-Grotesk-Bold", sans-serif;
+  --font-body: "Cy-Grotesk-Medium", sans-serif;
+  --font-nav: "Cormorant Garamond", serif;
+  --font-detail: "Work Sans", sans-serif;
+
+  /* Same cut-offs as the original stylesheet, so max-lg means "992px and below". */
+  --breakpoint-sm: 577px;
+  --breakpoint-md: 769px;
+  --breakpoint-lg: 993px;
+  --breakpoint-xl: 1201px;
+  --breakpoint-2xl: 1536px;
+
+  /* shadow-leaf, shadow-leaf-lg (green tint); shadow-glow, shadow-glow-lg (yellow tint) */
+  --shadow-leaf: 0px 0.2px 0.2px hsl(79deg 26% 66% / 0.36), 0px 0.7px 0.8px -0.8px hsl(79deg 26% 66% / 0.36), 0px 1.8px 2px -1.7px hsl(79deg 26% 66% / 0.36), 0.1px 4.5px 5.1px -2.5px hsl(79deg 26% 66% / 0.36);
+  --shadow-leaf-lg: 0px 0.2px 0.2px hsl(79deg 26% 66% / 0.34), 0px 1.3px 1.5px -0.4px hsl(79deg 26% 66% / 0.34), 0.1px 2.4px 2.7px -0.7px hsl(79deg 26% 66% / 0.34), 0.1px 4px 4.5px -1.1px hsl(79deg 26% 66% / 0.34), 0.1px 6.4px 7.2px -1.4px hsl(79deg 26% 66% / 0.34), 0.2px 10px 11.3px -1.8px hsl(79deg 26% 66% / 0.34), 0.3px 15.1px 17px -2.1px hsl(79deg 26% 66% / 0.34), 0.5px 22.3px 25.1px -2.5px hsl(79deg 26% 66% / 0.34);
+  --shadow-glow: 0px 0.2px 0.2px hsl(62deg 51% 69% / 0.36), 0px 0.7px 0.8px -0.8px hsl(62deg 51% 69% / 0.36), 0px 1.8px 2px -1.7px hsl(62deg 51% 69% / 0.36), 0.1px 4.5px 5.1px -2.5px hsl(62deg 51% 69% / 0.36);
+  --shadow-glow-lg: 0px 0.2px 0.2px hsl(62deg 51% 69% / 0.34), 0px 1.3px 1.5px -0.4px hsl(62deg 51% 69% / 0.34), 0.1px 2.4px 2.7px -0.7px hsl(62deg 51% 69% / 0.34), 0.1px 4px 4.5px -1.1px hsl(62deg 51% 69% / 0.34), 0.1px 6.4px 7.2px -1.4px hsl(62deg 51% 69% / 0.34), 0.2px 10px 11.3px -1.8px hsl(62deg 51% 69% / 0.34), 0.3px 15.1px 17px -2.1px hsl(62deg 51% 69% / 0.34), 0.5px 22.3px 25.1px -2.5px hsl(62deg 51% 69% / 0.34);
+
+  --animate-focus-in: focus-in 1.5s cubic-bezier(0.55, 0.085, 0.68, 0.53);
+  --animate-enter-left: enter-left 2s cubic-bezier(0.23, 1, 0.32, 1) both;
+  --animate-enter-top-right: enter-top-right 2s cubic-bezier(0.23, 1, 0.32, 1) both;
+  --animate-enter-bottom-right: enter-bottom-right 2s cubic-bezier(0.23, 1, 0.32, 1) both;
+
+  @keyframes focus-in {
+    from { filter: blur(12px); opacity: 0; }
+    to { filter: blur(0); opacity: 1; }
+  }
+  @keyframes enter-left {
+    from { transform: translateX(-1000px); filter: blur(40px); opacity: 0; }
+    to { transform: none; filter: blur(0); opacity: 1; }
+  }
+  @keyframes enter-top-right {
+    from { transform: translate(1000px, -1000px); filter: blur(40px); opacity: 0; }
+    to { transform: none; filter: blur(0); opacity: 1; }
+  }
+  @keyframes enter-bottom-right {
+    from { transform: translate(1000px, 1000px); filter: blur(40px); opacity: 0; }
+    to { transform: none; filter: blur(0); opacity: 1; }
+  }
+}
+
+/* shadcn/ui tokens, pointed at the wedding palette. */
+:root {
+  --radius: 0.75rem;
+  --background: #ffffff;
+  --foreground: #000000;
+  --card: #ffffff;
+  --card-foreground: #000000;
+  --popover: #ffffff;
+  --popover-foreground: #000000;
+  --primary: var(--color-moss);
+  --primary-foreground: #ffffff;
+  --secondary: var(--color-cream);
+  --secondary-foreground: var(--color-wine);
+  --muted: var(--color-cream);
+  --muted-foreground: var(--color-moss);
+  --accent: var(--color-cream);
+  --accent-foreground: var(--color-wine);
+  --destructive: #b3261e;
+  --border: var(--color-sage);
+  --input: var(--color-sage);
+  --ring: var(--color-moss);
+}
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    line-height: normal;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background font-body text-foreground;
+  }
+  ::selection {
+    background: var(--color-butter-deep);
+  }
+}

@@ -16,9 +16,9 @@ This is a simple, fully responsive wedding website built using only HTML and CSS
 
 Here you can see a [live version of the site](https://francesco-puppo.github.io/Wedding-Website-Template/).
 
-![The home page](/assets/preview/wedding-preview-01.jpg)
+![The home page](/docs/preview/wedding-preview-01.jpg)
 
-![The location page](/assets/preview/wedding-preview-02.jpg)
+![The location page](/docs/preview/wedding-preview-02.jpg)
 
 ## Features
 
@@ -29,6 +29,22 @@ Here you can see a [live version of the site](https://francesco-puppo.github.io/
 - All images are included and can be edited
 - Simple three pages structure
 - Contains a link to a RSVP form in every page
+
+## Development
+
+The site is built with React, Tailwind and shadcn/ui. Every page lives in `src/pages/`.
+
+```sh
+npm install
+npm run dev      # local site
+npm run build    # typecheck and build into dist/
+```
+
+- `src/content/wedding.ts`: names, dates, venues and links
+- `src/content/pages.ts`: page addresses and tab titles
+- `src/index.css`: colors, fonts, shadows and animations
+- `src/components/site/`: the wedding components
+- `src/components/ui/`: shadcn components (add more with `npx shadcn@latest add <name>`)
 
 ## Usage
 
