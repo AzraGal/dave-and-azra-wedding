@@ -23,25 +23,18 @@ export function Home() {
       <RsvpBadge href={pages.rsvp.path} />
       <main>
         <Hero
+          photo={{ src: couple, alt: "Dave and Azra" }}
           title={wedding.couple}
           subtitle="Are getting married"
           detail={`${wedding.date} | ${wedding.city}`}
           scrollTo="welcome"
         >
           <Botanical
-            src={couple}
-            alt="Dave and Azra"
-            corner="top-left"
-            enter="left"
-            duration={2.5}
-            className="z-1 h-screen max-sm:h-[35vw]"
-          />
-          <Botanical
             src={flowers}
             corner="top-right"
             enter="top-right"
             duration={3.5}
-            className="z-1 h-[45vh] max-lg:h-[40vh] max-sm:h-[40vw]"
+            className="z-1 h-[min(45vh,24vw)] max-sm:h-[40vw]"
           />
         </Hero>
 
