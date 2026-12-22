@@ -1,10 +1,10 @@
 :root {
     --green: #5B7343;
     --light-green: #B1BF93;
-    --yellow: #D6D989;
+    --yellow: #ffffbd;
     --yellow-down:#fbfdba;
     --beige: #f6f2e9;
-    --red: #A66565;
+    --red: #552b31;
     --text: #5B7343;
     --shadow-color: 79deg 26% 66%;
     --shadow-1-elevation-low: 0px 0.2px 0.2px hsl(var(--shadow-color) / 0.34), 0px 0.4px 0.5px -1.2px hsl(var(--shadow-color) / 0.34), 0px 0.9px 1px -2.5px hsl(var(--shadow-color) / 0.34);
@@ -24,6 +24,24 @@
         url('assets/fonts/Amalfi-Coast.ttf.eot?#iefix') format('embedded-opentype');
     font-weight: normal;
     font-style: normal;
+}
+
+@font-face {
+    font-family: 'Amsterdam-Four';
+    src: url('assets/fonts/amsterdam-four.woff'),
+    url('assets/fonts/amsterdam-four.ttf')
+}
+
+@font-face {
+    font-family: 'Cy-Grotesk-Bold';
+    src: url('assets/fonts/CyGrotesk-KeyBold.woff'),
+    url('assets/fonts/CyGrotesk-KeyBold.otf')
+}
+
+@font-face {
+    font-family: 'Cy-Grotesk-Medium';
+    src: url('assets/fonts/CyGrotesk-KeyMedium.woff'),
+    url('assets/fonts/CyGrotesk-KeyMedium.otf')
 }
 
 
@@ -54,12 +72,16 @@ section {
 }
 
 /* Basic font settings  */
-h1,
-h2,
+h1 {
+    font-family: 'Cy-Grotesk-Bold';
+}
+h2 {
+    font-family: 'Cy-Grotesk-Bold';
+    font-size: 2.5rem;
+}
 h3,
 p {
-    font-family: 'Cormorant Garamond', serif;
-    color: var(--text);
+    font-family: 'Cy-Grotesk-Medium', sans-serif;
     font-weight: 400;
 }
 
@@ -75,8 +97,30 @@ h1 a:hover {
 
 /* Settings for the first row of every page */
 section.hero {
-    background-color: var(--beige);
+    background-color: var(--red);
     height: 100vh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-split {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    z-index: 1; /* Sits behind the text */
+  }
+
+.hero-text {
+  position: relative;
+  z-index: 2; /* Sits on top of the images */
+  text-align: center;
+  color: #ffffff; /* Change to fit your contrast needs */
+  padding: 20px;
 }
 
 /* Non-hero sections */
@@ -122,17 +166,26 @@ HOME
 
 /* Font settings for the main title */
 .home h1 {
-    font-family: 'Amalfi-Coast';
-    text-align: center;
+    font-family: 'Amsterdam-Four';
+    text-align: end;
     line-height: 1.05em;
     font-size: 5rem;
     letter-spacing: .5px;
-    color: var(--green);
+    color: var(--yellow);
+    margin-bottom: 2rem;
+}
+
+.home .hero h2 {
+    color: var(--yellow)
+}
+
+.home .hero p {
+    color: var(--yellow);
 }
 
 /* Set height for images on the hero section */
 .home .hero .img-top.img-left {
-    height: 45vh;
+    height: 100vh;
 }
 
 .home .hero .img-top.img-right {
@@ -144,14 +197,13 @@ HOME
 }
 
 .home .hero .img-bottom.img-right {
-    height: 60vh;
+    height: 100vh;
 }
 
 /* Sets the wedding date below the h1 */
 .home .date {
-    color: var(--green);
-    font-size: 2.2rem;
-    margin-top: 2rem;
+    color: var(--yellow);
+    font-size: 2rem;
 }
 
 /***
@@ -196,6 +248,7 @@ p.bigtext {
     /* line-height: 1.2rem; */
     padding: 0px;
     margin: 0px;
+    font-family: 'Cy-Grotesk-Medium';
 }
 
 p.hugetext {
@@ -553,7 +606,7 @@ p.description {
 .column a {
     color: var(--green);
     text-decoration: none;
-    margin-top: 2rem;
+    /* margin-top: 2rem; */
 }
 
 #location .description {
@@ -941,16 +994,16 @@ ANIMATIONS
     }
 }
 
-.slide-in-blurred-tl {
-    -webkit-animation: slide-in-blurred-tl 2s cubic-bezier(0.230, 1.000, 0.320, 1.000) both;
-    animation: slide-in-blurred-tl 2s cubic-bezier(0.230, 1.000, 0.320, 1.000) both;
+.slide-in-blurred-l {
+    -webkit-animation: slide-in-blurred-l 2s cubic-bezier(0.230, 1.000, 0.320, 1.000) both;
+    animation: slide-in-blurred-l 2s cubic-bezier(0.230, 1.000, 0.320, 1.000) both;
 }
 
-@-webkit-keyframes slide-in-blurred-tl {
+@-webkit-keyframes slide-in-blurred-l {
     0% {
         -webkit-transform: translate(-1000px, -1000px) skew(0deg, 0deg);
         ;
-        transform: translate(-1000px, -1000px) skew(0deg, 0deg);
+        transform: translate(-1000px, 0) skew(0deg, 0deg);
         ;
         -webkit-transform-origin: 100% 0%;
         transform-origin: 100% 0%;
@@ -970,11 +1023,11 @@ ANIMATIONS
     }
 }
 
-@keyframes slide-in-blurred-tl {
+@keyframes slide-in-blurred-l {
     0% {
         -webkit-transform: translate(-1000px, -1000px) skew(0deg, 0deg);
         ;
-        transform: translate(-1000px, -1000px) skew(0deg, 0deg);
+        transform: translate(-1000px, 0) skew(0deg, 0deg);
         ;
         -webkit-transform-origin: 100% 0%;
         transform-origin: 100% 0%;
@@ -1152,7 +1205,7 @@ RESPONSIVENESS
     }
 
     .home .hero .img-top.img-left {
-        height: 40vh;
+        height: 100vh;
     }
 
     .home .hero .img-top.img-right {
