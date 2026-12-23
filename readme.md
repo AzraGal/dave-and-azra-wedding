@@ -62,7 +62,13 @@ The main page with an overview of everything. It includes links to the other pag
 ### Logistics
 The church, the reception, directions and hotels, on one scrolling page.
 
-### Story, Wedding Party, FAQ and Prayers
+### Story
+Dave's version, Azra's version and a photo carousel. The text and photos are in `src/content/story.ts`.
+
+### Wedding Party
+Everyone in the wedding, listed in `src/content/wedding-party.ts`.
+
+### FAQ and Prayers
 In the nav, with a "more to come" screen until they are written.
 
 ### Registry

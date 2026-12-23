@@ -2,3 +2,6 @@ node_modules
 dist
 *.tsbuildinfo
 .DS_Store
+
+# Full-size camera photos. The site uses the small .webp versions next to them.
+src/assets/images/IMG_*

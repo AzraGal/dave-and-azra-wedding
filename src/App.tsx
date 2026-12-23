@@ -8,6 +8,8 @@ import { Home } from "@/pages/Home"
 import { Logistics } from "@/pages/Logistics"
 import { Registry } from "@/pages/Registry"
 import { Rsvp } from "@/pages/Rsvp"
+import { Story } from "@/pages/Story"
+import { WeddingParty } from "@/pages/WeddingParty"
 
 /** Updates the tab title, and starts each page at the top or at the #section in its link. */
 function usePageChange() {
@@ -33,8 +35,8 @@ export function App() {
       <Routes>
         <Route path={pages.home.path} element={<Home />} />
         <Route path={pages.logistics.path} element={<Logistics />} />
-        <Route path={pages.story.path} element={<ComingSoon title={<>Our <Script>Story</Script></>} color="rose" />} />
-        <Route path={pages.weddingParty.path} element={<ComingSoon title={<>Wedding <Script className="sm:pl-[0.4em]">Party</Script></>} color="rust" />} />
+        <Route path={pages.story.path} element={<Story />} />
+        <Route path={pages.weddingParty.path} element={<WeddingParty />} />
         <Route path={pages.faq.path} element={<ComingSoon title="FAQ" color="rust" />} />
         <Route path={pages.prayers.path} element={<ComingSoon title={<>Prayer <Script>Requests</Script></>} color="forest" />} />
         <Route path={pages.registry.path} element={<Registry />} />
