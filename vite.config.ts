@@ -5,7 +5,7 @@ import react from "@vitejs/plugin-react"
 import { defineConfig, type Plugin } from "vite"
 import { pages } from "./src/content/pages.ts"
 
-/** Writes an HTML file per page so direct links like /location work on GitHub Pages. */
+/** Writes an HTML file per page so direct links like /logistics work on GitHub Pages. */
 function htmlPerPage(): Plugin {
   return {
     name: "html-per-page",

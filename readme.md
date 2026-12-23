@@ -41,7 +41,7 @@ npm run build    # typecheck and build into dist/
 ```
 
 - `src/content/wedding.ts`: names, dates, venues and links
-- `src/content/pages.ts`: page addresses and tab titles
+- `src/content/pages.ts`: page addresses, tab titles and nav links
 - `src/index.css`: colors, fonts, shadows and animations
 - `src/components/site/`: the wedding components
 - `src/components/ui/`: shadcn components (add more with `npx shadcn@latest add <name>`)
@@ -59,10 +59,13 @@ Feel free to modify the HTML and CSS files to customize the website for your own
 ### Index
 The main page with an overview of everything. It includes links to the other pages.
 
-### Location
-Provides guests with detailed information on how to reach the destination, where to stay, and what to eat and drink.
+### Logistics
+The church, the reception, directions and hotels, on one scrolling page.
 
-### Honeymoon
+### Story, Wedding Party, FAQ and Prayers
+In the nav, with a "more to come" screen until they are written.
+
+### Registry
 Shares gift preferences with guests.
 
 

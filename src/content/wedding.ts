@@ -8,41 +8,42 @@ export const wedding = {
   rsvpDeadline: "April 30, 2022",
   rsvpFormUrl:
     "https://forms.office.com/Pages/ResponsePage.aspx?id=DQSIkWdsW0yxEjajBLZtrQAAAAAAAAAAAANAAa8nI3dUN0tCVUtMUzBRQjVTMkUwU0dXU1oyVkFGRS4u",
-  innerPageRsvpUrl: "https://forms.office.com/",
-  videoUrl: "https://www.youtube.com/embed/PyQQJWmV1LE?rel=0&loop=1&mute=1",
+  // time and description are placeholders until you fill them in.
   venues: {
     ceremony: {
-      title: "The Ceremony",
+      title: "Ceremony",
+      time: "Time to come",
       name: "St. Agatha St. James Parish",
       address: "3728 Chestnut Street, Philadelphia, PA 19104",
-      mapUrl: "https://goo.gl/maps/",
+      description: "A short description of the church to come.",
+      parking: "Lots of options near the church.",
     },
     reception: {
-      title: "The Reception",
+      title: "Reception",
+      time: "Time to come",
       name: "Kings Mills",
-      address: "3728 Chestnut Street, Philadelphia, PA 19104",
-      mapUrl: "https://goo.gl/maps/",
+      address: "6000 Pennell Road, Media, PA 19063",
+      description: "A short description of the venue to come.",
+      parking: "Free at the venue.",
     },
   },
-  stays: [
+  directions: [
     {
-      kind: "Agriturismo",
-      name: "A Modo Tuo",
-      description:
-        "This Bed & Breakfast is 16 minutes away from the location, perfect if you want to sleep somewhere comfortable and closeby.",
-      url: "https://www.booking.com/",
+      title: "By plane",
+      text: "Fly into Philadelphia International Airport (PHL). From there, take a taxi, a rideshare or the SEPTA Airport Line train.",
     },
     {
-      kind: "Country House",
-      name: "Le Asole",
-      description:
-        "I Turri is 25 minutes away from the wedding location and is located between Acqui Terme and the cascina where we will celebrate.",
-      url: "https://www.booking.com/",
+      title: "By train",
+      text: "Amtrak and SEPTA trains stop at 30th Street Station, about a mile from the church.",
+    },
+    {
+      title: "By shuttle",
+      text: "For out-of-town guests, a shuttle will run from the ceremony to the reception, and back again afterward. Times to come.",
     },
   ],
-  honeymoonFund: {
-    iban: "SW09 AAAA 0123 4567 89",
-    accountName: "L Kore, A Smile",
-    donateUrl: "https://www.google.com/",
-  },
+  // Placeholders. Add a url to show an "Open" link under a hotel.
+  stays: [
+    { kind: "Hotel", name: "Hotel one", description: "Hotel details to come." },
+    { kind: "Hotel", name: "Hotel two", description: "Hotel details to come." },
+  ],
 }

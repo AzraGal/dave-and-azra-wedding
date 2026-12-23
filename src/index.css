@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* The site has no dark mode, so ignore the visitor's system setting (shadcn components have dark styles). */
+@custom-variant dark (&:is(.dark *));
+
 @font-face {
   font-family: "Amsterdam-Four";
   src: url("./assets/fonts/amsterdam-four.woff") format("woff");
@@ -20,17 +23,20 @@
 @theme {
   /* bg-wine, text-moss, border-sage... */
   --color-wine: #552b31;
+  --color-rust: #bc4924;
+  --color-rose: #bc6156;
+  --color-crimson: #892932;
+  --color-forest: #203b22;
   --color-moss: #5b7343;
   --color-sage: #b1bf93;
   --color-cream: #f6f2e9;
   --color-butter: #ffffbd;
   --color-butter-deep: #fbfdba;
 
-  /* font-script, font-display, font-body, font-nav, font-detail */
+  /* font-script, font-display, font-body, font-detail */
   --font-script: "Amsterdam-Four", cursive;
   --font-display: "Cy-Grotesk-Bold", sans-serif;
   --font-body: "Cy-Grotesk-Medium", sans-serif;
-  --font-nav: "Cormorant Garamond", serif;
   --font-detail: "Work Sans", sans-serif;
 
   /* Same cut-offs as the original stylesheet, so max-lg means "992px and below". */

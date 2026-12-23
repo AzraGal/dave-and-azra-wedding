@@ -29,6 +29,16 @@ export function Accent({ className, ...props }: ComponentProps<"span">) {
   return <span className={cn("font-bold italic", className)} {...props} />
 }
 
+/** A word in the handwritten font, sized to match the heading around it. */
+export function Script({ className, ...props }: ComponentProps<"span">) {
+  return (
+    <span
+      className={cn("inline-block px-[0.15em] font-script text-[1.3em] leading-[1.6] font-bold", className)}
+      {...props}
+    />
+  )
+}
+
 /** Link used inside a Statement. */
 export function AccentLink({ className, ...props }: ComponentProps<typeof SmartLink>) {
   return (

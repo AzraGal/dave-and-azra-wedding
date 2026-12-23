@@ -1,27 +1,35 @@
 import { Stack } from "@/components/site/Section"
-import { Accent, DetailLink, Heading, Subtext } from "@/components/site/typography"
-import { cn } from "@/lib/utils"
+import { Accent, DetailLink, Heading, Script, Subtext } from "@/components/site/typography"
 
 type VenueCardProps = {
+  /** Shown after "The", in the script font. */
   title: string
+  /** Shown under the title, e.g. "2:00 PM". */
+  time: string
   name: string
   address: string
-  mapUrl: string
-  align?: "start" | "end"
+  description: string
+  parking: string
 }
 
-export function VenueCard({ title, name, address, mapUrl, align = "start" }: VenueCardProps) {
+export function VenueCard({ title, time, name, address, description, parking }: VenueCardProps) {
+  const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${name}, ${address}`)}`
   return (
-    <Stack>
-      <Heading className="text-start">
-        <Accent>{title}</Accent>
+    <Stack className="max-w-[32rem]">
+      <Heading className="mt-0 mb-6">
+        The <Script>{title}</Script>
       </Heading>
-      <Subtext className={cn(align === "end" ? "text-end" : "text-start")}>
+      <p className="mb-8 text-[1.75rem] text-moss">{time}</p>
+      <Subtext>
         <Accent>{name}</Accent>
-        <br /> {address}
+        <span className="block text-balance">{address}</span>
       </Subtext>
-      <p className="my-4 flex justify-center">
+      <p className="my-4">
         <DetailLink href={mapUrl}>Open in Maps</DetailLink>
+      </p>
+      <p className="mt-4 font-detail text-[1.25rem] text-balance">{description}</p>
+      <p className="mt-4 font-detail text-[1.25rem] text-balance">
+        <strong className="font-semibold">Parking:</strong> {parking}
       </p>
     </Stack>
   )
